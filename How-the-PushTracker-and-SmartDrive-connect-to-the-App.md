@@ -120,7 +120,7 @@ This section covers the steps necessary for all the over-the-air (OTA) firmware 
 2. SmartDrive Bluetooth
 3. SmartDrive Microcontroller
 
-Since the SmartDrive Bluetooth (SDBT) and SmartDrive Microcontroller (SDUC) share the same bluetooth connection (one characteristic writes to SDBT and the other writes to SDUC) those two firmwares should be sent sequentially to minimize the data loss.  However, since the PushTracker is a separate connection - the PushTracker OTA can be performed in parallel with the SmartDrive OTA - helping to decrease the amount of time it takes to perform an OTA.
+Since the SmartDrive Bluetooth (SDBT) and SmartDrive Microcontroller (SDUC) share the same bluetooth connection (two characteristics write to / control the SDBT OTA and another writes to SDUC) those two firmwares should be sent sequentially to minimize the data loss.  However, since the PushTracker is a separate connection - the PushTracker OTA can be performed in parallel with the SmartDrive OTA - helping to decrease the amount of time it takes to perform an OTA.
 
 What this means is that the the next two sections
   - [OTA Process for PushTracker](#ota-process-for-pushtracker)
@@ -187,14 +187,14 @@ Should be performed in parallel whenever possible.
     SubType: Comm::Packet::OTA::SmartDrive
     bytes: <16 byte firmware chunk>
     ```
-5. Once the app has sent all the bytes of the `SmartDrive` `OTA Data`, it then sends a command of `6` to a special OTA characteristic (to be provided) and then waits for packet with the format:
+5. Once the app has sent all the bytes of the `SmartDrive` `OTA Data`, it then sends a command of `6` to the SDBT OTA control characteristic (`ebadd780-b042-4876-aae1-112855353cc1`) and then waits for packet with the format:
     ```
     Type: Command
     SubType: OTAReady
     otaDevice: Comm::Packet::OTA::SmartDriveBluetooth
     ```
-6. App chunks the `OTA Data` into *16 byte chunks* and sends them sequentially directly to the SDBT OTA Characteristic
-7. Once the app has sent all the bytes of the `OTA Data`, the App sends command `3` to the special OTA characteristic (to be provided)
+6. App chunks the `OTA Data` into *16 byte chunks* and sends them sequentially directly to the SDBT OTA Characteristic (`e7add780-b042-4876-aae1-112855353cc1`)
+7. Once the app has sent all the bytes of the `OTA Data`, the App sends command `3` to the SDBT OTA control characteristic (`ebadd780-b042-4876-aae1-112855353cc1`)
     *Note:* this will reboot the bluetooth chip and therefore terminate the connection - the app will need to handle scanning, reconnecting, and resubscribing before proceeding with the next step.
 8. The app then sends a packet of the form:
     ```
