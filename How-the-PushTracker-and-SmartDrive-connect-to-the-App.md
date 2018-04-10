@@ -213,49 +213,48 @@ Should be performed in parallel whenever possible.
 ### SmartDrive Service Descriptor
 
 ```xml
-    <service uuid="0cd51666-e7cb-469b-8e4d-2742f1ba7723" advertise="true"> 
-        <description>SmartDrive Data service</description>
-        
-        <characteristic uuid="e7add780-b042-4876-aae1-112855353cc1" id="ota_data_fromWB">
-            <description>Data</description>
-            <properties write="true" indicate="true" read="true" />
-            <value variable_length="true" length="20" type="user" />
-        </characteristic>
-		<characteristic uuid="e8add780-b042-4876-aae1-112855353cc1" id="xgatt_speed">
-            <description>Data</description>
-            <properties write="true" indicate="true" read="true"/> 
-            <value variable_length="true" length="20" type="user" />
-        </characteristic>
-		<characteristic uuid="e9add780-b042-4876-aae1-112855353cc1" id="xgatt_data">
-            <description>Data</description>
-            <properties write="true" indicate="true" read="true" />
-            <value variable_length="true" length="20" type="user" />
-        </characteristic>
+<service uuid="0cd51666-e7cb-469b-8e4d-2742f1ba7723" advertise="true"> 
+	<description>SmartDrive Data service</description>
+	<characteristic uuid="e7add780-b042-4876-aae1-112855353cc1" id="ota_data_fromWB">
+		<description>Data</description>
+        <properties write="true" indicate="true" read="true" />
+        <value variable_length="true" length="20" type="user" />
+    </characteristic>
+	<characteristic uuid="e8add780-b042-4876-aae1-112855353cc1" id="xgatt_speed">
+		<description>Data</description>
+		<properties write="true" indicate="true" read="true"/> 
+		<value variable_length="true" length="20" type="user" />
+	</characteristic>
+	<characteristic uuid="e9add780-b042-4876-aae1-112855353cc1" id="xgatt_data">
+		<description>Data</description>
+		<properties write="true" indicate="true" read="true" />
+		<value variable_length="true" length="20" type="user" />
+	</characteristic>
 	<characteristic uuid="eaadd780-b042-4876-aae1-112855353cc1" id="OTA_data_fromDG">
-            <description>Data</description>
-            <properties write_no_response="true"  />
-            <value variable_length="true" length="20" type="user" />
-        </characteristic>
+		<description>Data</description>
+		<properties write_no_response="true"  />
+		<value variable_length="true" length="20" type="user" />
+	</characteristic>
 	<characteristic uuid="ebadd780-b042-4876-aae1-112855353cc1" id="data_control">
-            <description>Data</description>
-            <properties write="true" indicate="true" read="true" />
-            <value variable_length="true" length="20" type="user" />
-        </characteristic>
-    </service>
+		<description>Data</description>
+		<properties write="true" indicate="true" read="true" />
+		<value variable_length="true" length="20" type="user" />
+	</characteristic>
+</service>
 ```
 
 ### PushTracker Service Descriptor
 
 ```xml
-  <service uuid="1d14d6ee-fd63-4fa1-bfa4-8f47b42119f0">
-    <description>Bluegiga OTA</description>
-    <characteristic uuid="f7bf3564-fb6d-4e53-88a4-5e37e0326063" id="ota_control">
-      <properties write="true" />
-      <value length="1" type="user" />
-    </characteristic>
-    <characteristic uuid="984227f3-34fc-4045-a5d0-2c581f81a153" id="ota_data">
-      <properties write_no_response="true" />
-      <value length="20" />
-    </characteristic>
-  </service>
+<service uuid="1d14d6ee-fd63-4fa1-bfa4-8f47b42119f0">
+  <description>Bluegiga OTA</description>
+  <characteristic uuid="f7bf3564-fb6d-4e53-88a4-5e37e0326063" id="ota_control">
+    <properties write="true" />
+    <value length="1" type="user" />
+  </characteristic>
+  <characteristic uuid="984227f3-34fc-4045-a5d0-2c581f81a153" id="ota_data">
+    <properties write_no_response="true" />
+    <value length="20" />
+  </characteristic>
+</service>
 ```
