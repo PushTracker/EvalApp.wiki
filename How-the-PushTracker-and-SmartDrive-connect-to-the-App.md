@@ -77,7 +77,7 @@ If the phone is advertising the `App` service etc. mentioned above, then the Pus
 ### Connecting
 
 Since the PushTracker is the Central / Master, the phone cannot initiate a connection to a PushTracker - and must advertise the App service and wait for the user to initiate a connection on the PushTracker.  When the PushTracker connects, it will subscribe to all the characteristics of the App after which it will send
-  * `VersionInfo` that contain all firmware version for PushTracker, SmartDrive and SmartDriveBluetooth
+  * `VersionInfo` that contain all firmware version for PT, SDUC and SDBT
   * the current day's `ErrorInfo`
   * `TotalDistance` that the SmartDrive driven
   * its current `Settings`
