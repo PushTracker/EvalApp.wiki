@@ -72,7 +72,15 @@ While connected the App can send a `Wake` command to see if the PushTracker is s
 
 ## How the SmartDrive Communicates with the Phone
 
+The SmartDrive is a regular Bluetooth peripheral, meaning that all Bluetooth devices support communication with it and the app / phone controls the connections.
+
 ### Connecting
+
+Since the SmartDrive is a Bluetooth peripheral, the phone completely controls the connection to the SmartDrive.  If the SmartDrive is not connected to any other devices (including PushTrackers), then it will advertise the SmartDrive services described above.  Therefore, all the app needs to do is to scan for devices advertising the SmartDrive service and then choose one or more of those devices to connect to. 
+
+Once the app connects, the app should subscribe to all characteristics advertised by the SmartDrive service. Once it has subscribed, the SmartDrive will then send 
+  * A `DeviceInfo` packet from the SmartDrive Bluetooth chip - this is sent once and lets the app know the version of the SmartDrive Bluetooth firmware
+  * A `MotorInfo` packet ten times a second which contains (among other things) the state of the motor and the version of the SmartDrive microcontroller firmware.
 
 ### Modes of Communication
 
