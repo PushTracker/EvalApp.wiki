@@ -204,8 +204,8 @@ Should be performed in parallel whenever possible.
     ```
     at which point the SmartDrive will reset (which will terminate / reset the bluetooth connection) - the app will need to scan again for the SmartDrive (with the same MAC Address) and try to connect / subscribe again to it before proceeding with the next step.
 9. When the SmartDrive is re-connected, the app should check the 
-  a. `DeviceInfo` for the `SmartDriveBluetooth` to see if the update succeeded and inform the user accordingly.
-  b. `MotorInfo::version` for the `SmartDrive`'s version to see if the update succeeded and inform the user accordingly.
+    * `DeviceInfo` for the `SmartDriveBluetooth` to see if the update succeeded and inform the user accordingly.
+    * `MotorInfo::version` for the `SmartDrive`'s version to see if the update succeeded and inform the user accordingly.
 
 ## Bluetooth Service Descriptors
 ---
