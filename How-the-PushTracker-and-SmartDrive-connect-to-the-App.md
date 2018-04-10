@@ -77,6 +77,8 @@ While connected the App can send a `Wake` command to see if the PushTracker is s
 
 The SmartDrive is a regular Bluetooth peripheral, meaning that all Bluetooth devices support communication with it and the app / phone controls the connections.
 
+**Note:** The SmartDrive does not require pairing / bonding to communicate with the phone - the phone can simply initiate a connection to the SmartDrive.
+
 ### Connecting
 
 Since the SmartDrive is a Bluetooth peripheral, the phone completely controls the connection to the SmartDrive.  If the SmartDrive is not connected to any other devices (including PushTrackers), then it will advertise the SmartDrive services described above.  Therefore, all the app needs to do is to scan for devices advertising the SmartDrive service and then choose one or more of those devices to connect to. 
