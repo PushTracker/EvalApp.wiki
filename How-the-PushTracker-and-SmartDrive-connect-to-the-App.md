@@ -77,12 +77,14 @@ If the phone is advertising the `App` service etc. mentioned above, then the Pus
 ### Connecting
 
 Since the PushTracker is the Central / Master, the phone cannot initiate a connection to a PushTracker - and must advertise the App service and wait for the user to initiate a connection on the PushTracker.  When the PushTracker connects, it will subscribe to all the characteristics of the App after which it will send
+  * `VersionInfo` that contain all firmware version for PushTracker, SmartDrive and SmartDriveBluetooth
+  * the current day's `ErrorInfo`
+  * `TotalDistance` that the SmartDrive driven
   * its current `Settings`
   * all `DailyInfo` data for days that have not been sent to a phone before (after which they will be deleted from the PushTracker)
   * the current day's `DailyInfo`
-  * the current day's `ErrorInfo`
 
-While connected the App can send a `Wake` command to see if the PushTracker is still connected - the PushTracker will respond with a `Ready` packet.
+While connected the App can send a `SetTime` command to synchronize the time on PushTracker. The App can also send a `Wake` command to see if the PushTracker is still connected - the PushTracker will respond with a `Ready` packet.
 
 ### Modes of Communication
 
