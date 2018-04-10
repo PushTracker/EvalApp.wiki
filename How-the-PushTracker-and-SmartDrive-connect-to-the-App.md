@@ -28,13 +28,13 @@ The PushTracker is a **Bluetooth Central** device - just like a phone or compute
 
     ```
     58daaa15-f2b2-4cd9-b827-5807b267dae1,
-    68208ebf-f655-4a2d-98f4-20d7d860c471,  // this is the one the app should call setValue() on and notifyCharacteristicChanged()
-    9272e309-cd33-4d83-a959-b54cc7a54d1f,  // this is the one the app should send OTA data to
+    68208ebf-f655-4a2d-98f4-20d7d860c471,  // send Packets to
+    9272e309-cd33-4d83-a959-b54cc7a54d1f,  // send PT OTA data to
     8489625f-6c73-4fc0-8bcc-735bb173a920,
     5177fda8-1003-4254-aeb9-7f9edb3cc9cf
     ```
-	
-	For a full description of the service please see [App Service Descriptor](#app-service-descriptor)
+    
+    For a full description of the service please see [App Service Descriptor](#app-service-descriptor)
 
     These characteristics should all have 
       * **properties** `read, write, notify`,
@@ -56,14 +56,14 @@ The PushTracker is a **Bluetooth Central** device - just like a phone or compute
   * The SmartDrive Service [`0cd51666-e7cb-469b-8e4d-2742f1ba7723`]- this service has these characteristic UUIDs:
 
     ```
-	e7add780-b042-4876-aae1-112855353cc1,
-	e8add780-b042-4876-aae1-112855353cc1,
-    e9add780-b042-4876-aae1-112855353cc1,  // this is the control characteristic - to which the app should send smart drive packets
-	eaadd780-b042-4876-aae1-112855353cc1,
-	ebadd780-b042-4876-aae1-112855353cc1
+    e7add780-b042-4876-aae1-112855353cc1,
+    e8add780-b042-4876-aae1-112855353cc1,
+    e9add780-b042-4876-aae1-112855353cc1,  // send smart drive packets
+    eaadd780-b042-4876-aae1-112855353cc1,
+    ebadd780-b042-4876-aae1-112855353cc1
     ```
-	
-	For a full description of the service please see [SmartDrive Service Descriptor](#smartdrive-service-descriptor).
+    
+    For a full description of the service please see [SmartDrive Service Descriptor](#smartdrive-service-descriptor).
 
     You can see an example of some SmartDrive connection management code in [nodejs-bluetooth/SmartDrive.js](https://github.com/Max-Mobility/nodejs-bluetooth/blob/master/smartDrive.js) - and even see a full OTA process at [line 230](https://github.com/Max-Mobility/nodejs-bluetooth/blob/master/smartDrive.js#L230)
 
@@ -214,32 +214,32 @@ Should be performed in parallel whenever possible.
 
 ```xml
 <service uuid="0cd51666-e7cb-469b-8e4d-2742f1ba7723" advertise="true"> 
-	<description>SmartDrive Data service</description>
-	<characteristic uuid="e7add780-b042-4876-aae1-112855353cc1" id="ota_data_fromWB">
-		<description>Data</description>
+    <description>SmartDrive Data service</description>
+    <characteristic uuid="e7add780-b042-4876-aae1-112855353cc1" id="ota_data_fromWB">
+        <description>Data</description>
         <properties write="true" indicate="true" read="true" />
         <value variable_length="true" length="20" type="user" />
     </characteristic>
-	<characteristic uuid="e8add780-b042-4876-aae1-112855353cc1" id="xgatt_speed">
-		<description>Data</description>
-		<properties write="true" indicate="true" read="true"/> 
-		<value variable_length="true" length="20" type="user" />
-	</characteristic>
-	<characteristic uuid="e9add780-b042-4876-aae1-112855353cc1" id="xgatt_data">
-		<description>Data</description>
-		<properties write="true" indicate="true" read="true" />
-		<value variable_length="true" length="20" type="user" />
-	</characteristic>
-	<characteristic uuid="eaadd780-b042-4876-aae1-112855353cc1" id="OTA_data_fromDG">
-		<description>Data</description>
-		<properties write_no_response="true"  />
-		<value variable_length="true" length="20" type="user" />
-	</characteristic>
-	<characteristic uuid="ebadd780-b042-4876-aae1-112855353cc1" id="data_control">
-		<description>Data</description>
-		<properties write="true" indicate="true" read="true" />
-		<value variable_length="true" length="20" type="user" />
-	</characteristic>
+    <characteristic uuid="e8add780-b042-4876-aae1-112855353cc1" id="xgatt_speed">
+        <description>Data</description>
+        <properties write="true" indicate="true" read="true"/> 
+        <value variable_length="true" length="20" type="user" />
+    </characteristic>
+    <characteristic uuid="e9add780-b042-4876-aae1-112855353cc1" id="xgatt_data">
+        <description>Data</description>
+        <properties write="true" indicate="true" read="true" />
+        <value variable_length="true" length="20" type="user" />
+    </characteristic>
+    <characteristic uuid="eaadd780-b042-4876-aae1-112855353cc1" id="OTA_data_fromDG">
+        <description>Data</description>
+        <properties write_no_response="true"  />
+        <value variable_length="true" length="20" type="user" />
+    </characteristic>
+    <characteristic uuid="ebadd780-b042-4876-aae1-112855353cc1" id="data_control">
+        <description>Data</description>
+        <properties write="true" indicate="true" read="true" />
+        <value variable_length="true" length="20" type="user" />
+    </characteristic>
 </service>
 ```
 
@@ -247,14 +247,14 @@ Should be performed in parallel whenever possible.
 
 ```xml
 <service uuid="1d14d6ee-fd63-4fa1-bfa4-8f47b42119f0">
-	<description>Bluegiga OTA</description>
-	<characteristic uuid="f7bf3564-fb6d-4e53-88a4-5e37e0326063" id="ota_control">
-		<properties write="true" />
-		<value length="1" type="user" />
-	</characteristic>
-	<characteristic uuid="984227f3-34fc-4045-a5d0-2c581f81a153" id="ota_data">
-		<properties write_no_response="true" />
-		<value length="20" />
-	</characteristic>
+    <description>Bluegiga OTA</description>
+    <characteristic uuid="f7bf3564-fb6d-4e53-88a4-5e37e0326063" id="ota_control">
+        <properties write="true" />
+        <value length="1" type="user" />
+    </characteristic>
+    <characteristic uuid="984227f3-34fc-4045-a5d0-2c581f81a153" id="ota_data">
+        <properties write_no_response="true" />
+        <value length="20" />
+    </characteristic>
 </service>
 ```
