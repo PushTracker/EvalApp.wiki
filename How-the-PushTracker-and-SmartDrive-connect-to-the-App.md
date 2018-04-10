@@ -207,8 +207,6 @@ Should be performed in parallel whenever possible.
 ## Bluetooth Service Descriptors
 ---
 
-### App Service Descriptor
-
 ### SmartDrive Service Descriptor
 
 ```xml
