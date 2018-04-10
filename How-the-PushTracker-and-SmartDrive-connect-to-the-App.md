@@ -245,16 +245,16 @@ Should be performed in parallel whenever possible.
 
 ### PushTracker Service Descriptor
 
-```xml
+
 <service uuid="1d14d6ee-fd63-4fa1-bfa4-8f47b42119f0">
-  <description>Bluegiga OTA</description>
-  <characteristic uuid="f7bf3564-fb6d-4e53-88a4-5e37e0326063" id="ota_control">
-    <properties write="true" />
-    <value length="1" type="user" />
-  </characteristic>
-  <characteristic uuid="984227f3-34fc-4045-a5d0-2c581f81a153" id="ota_data">
-    <properties write_no_response="true" />
-    <value length="20" />
-  </characteristic>
+	<description>Bluegiga OTA</description>
+	<characteristic uuid="f7bf3564-fb6d-4e53-88a4-5e37e0326063" id="ota_control">
+		<properties write="true" />
+		<value length="1" type="user" />
+	</characteristic>
+	<characteristic uuid="984227f3-34fc-4045-a5d0-2c581f81a153" id="ota_data">
+		<properties write_no_response="true" />
+		<value length="20" />
+	</characteristic>
 </service>
 ```
