@@ -28,8 +28,8 @@ The PushTracker is a **Bluetooth Central** device - just like a phone or compute
 
     ```
     58daaa15-f2b2-4cd9-b827-5807b267dae1,
-    68208ebf-f655-4a2d-98f4-20d7d860c471,  // send Packets to
-    9272e309-cd33-4d83-a959-b54cc7a54d1f,  // send PT OTA data to
+    68208ebf-f655-4a2d-98f4-20d7d860c471,  // send all PT data (including OTA) to this
+    9272e309-cd33-4d83-a959-b54cc7a54d1f,
     8489625f-6c73-4fc0-8bcc-735bb173a920,
     5177fda8-1003-4254-aeb9-7f9edb3cc9cf
     ```
