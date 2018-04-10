@@ -140,7 +140,7 @@ Should be performed in parallel whenever possible.
 6. When the PushTracker is re-paired, the app should tell the user to re-connect the PushTracker to the app
 7. When the PushTracker is re-connected, the app should check the `VersionInfo` from the PushTracker to see if the update succeeded and inform the user accordingly.
 
-## Combined OTA Process for SmartDrive and SmartDrive Bluetooth
+### Combined OTA Process for SmartDrive and SmartDrive Bluetooth
 ---
 0. SmartDrive is on but not currently connected to the PushTracker or any other phone / app.
 1. App scans for smartdrive based on UUID (and possibly based on specific MAC address) - if it finds one (or the correct one) it then subscribes to all its characteristics.
