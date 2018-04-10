@@ -14,7 +14,7 @@ This page covers how the PushTracker and SmartDrive function as Bluetooth centra
 - [OTA](#ota)
   - [OTA Process for PushTracker](#ota-process-for-pushtracker)
   - [Combined OTA Process for SmartDrive and SmartDrive Bluetooth](#combined-ota-process-for-smartdrive-and-smartdrive-bluetooth)
-- [Bluetooth Service Descriptors](#bluetoth-service-descriptors)
+- [Bluetooth Service Descriptors](#bluetooth-service-descriptors)
   - [App Service Descriptor](#app-service-descriptor)
   - [SmartDrive Service Descriptor](#smartdrive-service-descriptor)
   - [PushTracker Service Descriptor](#pushtracker-service-descriptor)
