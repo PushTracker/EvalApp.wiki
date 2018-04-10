@@ -104,6 +104,7 @@ Since the SmartDrive Bluetooth (SDBT) and SmartDrive Microcontroller (SDUC) shar
 What this means is that the the next two sections
   - [OTA Process for PushTracker](#ota-process-for-pushtracker)
   - [Combined OTA Process for SmartDrive and SmartDrive Bluetooth](#combined-ota-process-for-smartdrive-and-smartdrive-bluetooth)
+
 Should be performed in parallel whenever possible.
 
 ### OTA Process for PushTracker
