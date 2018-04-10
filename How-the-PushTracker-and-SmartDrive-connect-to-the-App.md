@@ -56,11 +56,11 @@ The PushTracker is a **Bluetooth Central** device - just like a phone or compute
   * The SmartDrive Service [`0cd51666-e7cb-469b-8e4d-2742f1ba7723`]- this service has these characteristic UUIDs:
 
     ```
-    e7add780-b042-4876-aae1-112855353cc1,
+    e7add780-b042-4876-aae1-112855353cc1,  // send SDBT OTA DATA
     e8add780-b042-4876-aae1-112855353cc1,
-    e9add780-b042-4876-aae1-112855353cc1,  // send smart drive packets
+    e9add780-b042-4876-aae1-112855353cc1,  // send smart drive packets (incl SDUC OTA)
     eaadd780-b042-4876-aae1-112855353cc1,
-    ebadd780-b042-4876-aae1-112855353cc1
+    ebadd780-b042-4876-aae1-112855353cc1   // send SDBT OTA Start (6) / Stop (3) commands
     ```
     
     For a full description of the service please see [SmartDrive Service Descriptor](#smartdrive-service-descriptor).
