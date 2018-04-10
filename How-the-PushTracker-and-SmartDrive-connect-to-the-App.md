@@ -8,7 +8,7 @@ The PushTracker is a **Bluetooth Central** device - just like a phone or compute
     ```
     58daaa15-f2b2-4cd9-b827-5807b267dae1,
     68208ebf-f655-4a2d-98f4-20d7d860c471,  // this is the one the app should call setValue() on and notifyCharacteristicChanged()
-    9272e309-cd33-4d83-a959-b54cc7a54d1f,
+    9272e309-cd33-4d83-a959-b54cc7a54d1f,  // this is the one the app should send OTA data to
     8489625f-6c73-4fc0-8bcc-735bb173a920,
     5177fda8-1003-4254-aeb9-7f9edb3cc9cf
     ```
@@ -30,7 +30,14 @@ The PushTracker is a **Bluetooth Central** device - just like a phone or compute
           * default value `[0x00, 0x00]`
 
 
-  * The SmartDrive Service [`0cd51666-e7cb-469b-8e4d-2742f1ba7723`]
+  * The SmartDrive Service [`0cd51666-e7cb-469b-8e4d-2742f1ba7723`]- this service has these characteristic UUIDs:
+
+    ```
+    e9add780-b042-4876-aae1-112855353cc1,  // this is the control characteristic - to which the app should send smart drive packets
+    ```
+
+    You can see an example of some SmartDrive connection management code in [nodejs-bluetooth/SmartDrive.js](https://github.com/Max-Mobility/nodejs-bluetooth/blob/master/smartDrive.js) - and even see a full OTA process at [line 230](https://github.com/Max-Mobility/nodejs-bluetooth/blob/master/smartDrive.js#L230)
+
 
 ### Pairing
 
@@ -39,6 +46,8 @@ If the phone is advertising the `App` service etc. mentioned above, then the Pus
 **Note:** on Android, the app has to listen for the bonding event so that after bonding succeeds it can delete the bonding information on the phone's side.  This must be done because the PushTracker does not support encrypted connections - and Android will automatically encrypt connections to the PushTracker if the bonding information is saved on the phone (which it is by default).
 
 ### Connecting
+
+Since the PushTracker is the Central / Master, the phone cannot initiate a connection to a PushTracker - and must advertise the App service and wait for the user to initiate a connection on the PushTracker.  When the PushTracker connects, it will subscribe to all the characteristics of the App
 
 ### Modes of Communication
 
