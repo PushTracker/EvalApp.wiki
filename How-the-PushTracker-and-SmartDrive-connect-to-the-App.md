@@ -247,6 +247,8 @@ Should be performed in parallel whenever possible.
 
 ### PushTracker Service Descriptor
 
+**NOTE: THIS SERVICE DESCRIPTOR IS NOT USED BY THE SMARTDRIVE OR THE APP**
+
 ```xml
 <service uuid="1d14d6ee-fd63-4fa1-bfa4-8f47b42119f0">
     <description>Bluegiga OTA</description>
