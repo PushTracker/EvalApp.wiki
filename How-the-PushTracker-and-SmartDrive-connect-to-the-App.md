@@ -17,6 +17,7 @@ This page covers how the PushTracker and SmartDrive function as Bluetooth centra
 
 
 ## How the PushTracker Communicates with the Phone
+---
 
 The PushTracker is a **Bluetooth Central** device - just like a phone or computer.  This means that it does not advertise services like a peripheral does but instead scans for peripherals which are advertising certain services (with associated characteristics / descriptors).  The two types of services that it searches for are
   * The App Service [`9358ac8f-6343-4a31-b4e0-4b13a2b45d86`] - this service has these characteristic UUIDs:
@@ -74,6 +75,7 @@ While connected the App can send a `Wake` command to see if the PushTracker is s
 ### Modes of Communication
 
 ## How the SmartDrive Communicates with the Phone
+---
 
 The SmartDrive is a regular Bluetooth peripheral, meaning that all Bluetooth devices support communication with it and the app / phone controls the connections.
 
@@ -90,10 +92,13 @@ Once the app connects, the app should subscribe to all characteristics advertise
 ### Modes of Communication
 
 ## How the Eval App pages interact with the PushTracker
+---
 
 ## How the Eval App pages interact with the SmartDrive
+---
 
 ## OTA
+---
 
 This section covers the steps necessary for all the over-the-air (OTA) firmware updates required for these three firmwares:
 
@@ -110,7 +115,7 @@ What this means is that the the next two sections
 Should be performed in parallel whenever possible.
 
 ### OTA Process for PushTracker
----
+
 0. PushTracker is connected to the App since App cannot initiate connection to PT
 1. App sends a packet with the format:
     ```
