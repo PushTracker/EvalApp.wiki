@@ -15,7 +15,6 @@ This page covers how the PushTracker and SmartDrive function as Bluetooth centra
   - [OTA Process for PushTracker](#ota-process-for-pushtracker)
   - [Combined OTA Process for SmartDrive and SmartDrive Bluetooth](#combined-ota-process-for-smartdrive-and-smartdrive-bluetooth)
 - [Bluetooth Service Descriptors](#bluetooth-service-descriptors)
-  - [App Service Descriptor](#app-service-descriptor)
   - [SmartDrive Service Descriptor](#smartdrive-service-descriptor)
   - [PushTracker Service Descriptor](#pushtracker-service-descriptor)
 
@@ -33,8 +32,6 @@ The PushTracker is a **Bluetooth Central** device - just like a phone or compute
     8489625f-6c73-4fc0-8bcc-735bb173a920,
     5177fda8-1003-4254-aeb9-7f9edb3cc9cf
     ```
-    
-    For a full description of the service please see [App Service Descriptor](#app-service-descriptor)
 
     These characteristics should all have 
       * **properties** `read, write, notify`,
