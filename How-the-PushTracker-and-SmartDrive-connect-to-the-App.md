@@ -11,6 +11,8 @@ This page covers how the PushTracker and SmartDrive function as Bluetooth centra
   - [Modes of Communication](#modes-of-communication)
 - [How the Eval App pages interact with the PushTracker](#how-the-eval-app-pages-interact-with-the-pushtracker)
 - [How the Eval App pages interact with the SmartDrive](#how-the-eval-app-pages-interact-with-the-smartdrive)
+- [OTA Process for PushTracker](#ota-process-for-pushtracker)
+- [Combined OTA Process for SmartDrive and SmartDrive Bluetooth](#combined-ota-process-for-smartdrive-and-smartdrive-bluetooth)
 
 
 ## How the PushTracker Communicates with the Phone
@@ -87,3 +89,82 @@ Once the app connects, the app should subscribe to all characteristics advertise
 ## How the Eval App pages interact with the PushTracker
 
 ## How the Eval App pages interact with the SmartDrive
+
+## OTA Process for PushTracker
+---
+0. PushTracker is connected to the App since App cannot initiate connection to PT
+1. App sends a packet with the format:
+    ```
+    Type: Command
+    SubType: StartOTA
+    otaDevice: Comm::Packet::OTA::PushTracker
+    ```
+2. App waits for packet with the format:
+    ```
+    Type: Command
+    SubType: OTAReady
+    otaDevice: Comm::Packet::OTA::PushTracker
+    ```
+    and periodically continues sending `StartOTA` packet as long as it hasn't received `OTAReady` and there is a connection.
+3. App chunks the `OTA Data` into *16 byte chunks* and sends them sequentially into packets of the form:
+    ```
+    Type: OTA
+    SubType: Comm::Packet::OTA::PushTracker
+    bytes: <16 byte firmware chunk>
+    ```
+4. Once app has sent all the bytes of the `OTA Data`, it sends a packet of the form:
+    ```
+    Type: Command
+    SubType: StopOTA
+    otaDevice: Comm::Packet::OTA::PushTracker
+    ```
+    at which point the PushTracker will reset (which will terminate the bluetooth connection)
+5.  The app should display information to the user telling them to re-pair the PushTracker to the app
+6. When the PushTracker is re-paired, the app should tell the user to re-connect the PushTracker to the app
+7. When the PushTracker is re-connected, the app should check the `VersionInfo` from the PushTracker to see if the update succeeded and inform the user accordingly.
+
+## Combined OTA Process for SmartDrive and SmartDrive Bluetooth
+---
+0. SmartDrive is on but not currently connected to the PushTracker or any other phone / app.
+1. App scans for smartdrive based on UUID (and possibly based on specific MAC address) - if it finds one (or the correct one) it then subscribes to all its characteristics.
+  a. the SmartDrive will send a `MotorInfo` packet with the `SmartDrive`'s `version` - which can be sent through the `versionCallback` in the comment above.
+  b. the SmartDriveBluetooth will send a `DeviceInfo` packet with the `SmartDriveBluetooth`'s `version` - which can be sent through the `versionCallback` in the comment above
+2. App sends a packet with the format:
+    ```
+    Type: Command
+    SubType: StartOTA
+    otaDevice: Comm::Packet::OTA::SmartDrive
+    ```
+    *Note:* the smartdrive will reboot, terminating the connection - the app will need to handle the re-connection of the SmartDrive and then proceed with the next step.
+3. App waits for packet with the format:
+    ```
+    Type: Command
+    SubType: OTAReady
+    otaDevice: Comm::Packet::OTA::SmartDrive
+    ```
+    and periodically continues sending `StartOTA` packet as long as it hasn't received `OTAReady` and there is a connection.
+4. App chunks the `OTA Data` into *16 byte chunks* and sends them sequentially into packets of the form:
+    ```
+    Type: OTA
+    SubType: Comm::Packet::OTA::SmartDrive
+    bytes: <16 byte firmware chunk>
+    ```
+5. Once the app has sent all the bytes of the `SmartDrive` `OTA Data`, it then sends a command of `6` to a special OTA characteristic (to be provided) and then waits for packet with the format:
+    ```
+    Type: Command
+    SubType: OTAReady
+    otaDevice: Comm::Packet::OTA::SmartDriveBluetooth
+    ```
+6. App chunks the `OTA Data` into *16 byte chunks* and sends them sequentially directly to the SDBT OTA Characteristic
+7. Once the app has sent all the bytes of the `OTA Data`, the App sends command `3` to the special OTA characteristic (to be provided)
+    *Note:* this will reboot the bluetooth chip and therefore terminate the connection - the app will need to handle scanning, reconnecting, and resubscribing before proceeding with the next step.
+8. The app then sends a packet of the form:
+    ```
+    Type: Command
+    SubType: StopOTA
+    otaDevice: Comm::Packet::OTA::SmartDrive
+    ```
+    at which point the SmartDrive will reset (which will terminate / reset the bluetooth connection) - the app will need to scan again for the SmartDrive (with the same MAC Address) and try to connect / subscribe again to it before proceeding with the next step.
+9. When the SmartDrive is re-connected, the app should check the 
+  a. `DeviceInfo` for the `SmartDriveBluetooth` to see if the update succeeded and inform the user accordingly.
+  b. `MotorInfo::version` for the `SmartDrive`'s version to see if the update succeeded and inform the user accordingly.
