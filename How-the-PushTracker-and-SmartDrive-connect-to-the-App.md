@@ -11,8 +11,9 @@ This page covers how the PushTracker and SmartDrive function as Bluetooth centra
   - [Modes of Communication](#modes-of-communication)
 - [How the Eval App pages interact with the PushTracker](#how-the-eval-app-pages-interact-with-the-pushtracker)
 - [How the Eval App pages interact with the SmartDrive](#how-the-eval-app-pages-interact-with-the-smartdrive)
-- [OTA Process for PushTracker](#ota-process-for-pushtracker)
-- [Combined OTA Process for SmartDrive and SmartDrive Bluetooth](#combined-ota-process-for-smartdrive-and-smartdrive-bluetooth)
+- [OTA](#ota)
+  - [OTA Process for PushTracker](#ota-process-for-pushtracker)
+  - [Combined OTA Process for SmartDrive and SmartDrive Bluetooth](#combined-ota-process-for-smartdrive-and-smartdrive-bluetooth)
 
 
 ## How the PushTracker Communicates with the Phone
@@ -90,7 +91,22 @@ Once the app connects, the app should subscribe to all characteristics advertise
 
 ## How the Eval App pages interact with the SmartDrive
 
-## OTA Process for PushTracker
+## OTA
+
+This section covers the steps necessary for all the over-the-air (OTA) firmware updates required for these three firmwares:
+
+1. PushTracker
+2. SmartDrive Bluetooth
+3. SmartDrive Microcontroller
+
+Since the SmartDrive Bluetooth (SDBT) and SmartDrive Microcontroller (SDUC) share the same bluetooth connection (one characteristic writes to SDBT and the other writes to SDUC) those two firmwares should be sent sequentially to minimize the data loss.  However, since the PushTracker is a separate connection - the PushTracker OTA can be performed in parallel with the SmartDrive OTA - helping to decrease the amount of time it takes to perform an OTA.
+
+What this means is that the the next two sections
+  - [OTA Process for PushTracker](#ota-process-for-pushtracker)
+  - [Combined OTA Process for SmartDrive and SmartDrive Bluetooth](#combined-ota-process-for-smartdrive-and-smartdrive-bluetooth)
+Should be performed in parallel whenever possible.
+
+### OTA Process for PushTracker
 ---
 0. PushTracker is connected to the App since App cannot initiate connection to PT
 1. App sends a packet with the format:
