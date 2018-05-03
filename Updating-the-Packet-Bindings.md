@@ -6,3 +6,5 @@ To create the packet bindings (following [the emscripten guide](https://kripken.
 ```bash
 emcc --bind -o packet_bindings.js packet.cpp
 ```
+
+You will then need to edit the generated `packet_bindings.js` so that it is loadable and executable within `{N}`.
