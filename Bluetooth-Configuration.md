@@ -132,7 +132,7 @@ SmartDrive will then send
   * A `MotorInfo` packet ten times a second which contains (among
     other things) the state of the motor and the version of the
     SmartDrive microcontroller firmware.
-  * A `DistanceInfo` packet once a second which contains the cumulative distance
+  * A `MotorDistance` packet once a second which contains the cumulative distance
     (in ticks) that the motor case has rolled, and that the motor has driven.
 
     For a full description of the packet format please see 
@@ -195,8 +195,6 @@ SmartDrive will then send
 ## Bluetooth Communications Description
 
 ```c++
-#include <emscripten/bind.h>
-
 #include <string>
 #include <vector>
 #include <iostream>
