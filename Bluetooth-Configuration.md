@@ -267,6 +267,44 @@ public:
 
 /*** Packet ***/
 
+  /**
+   * @brief Payloads sent between the Drive Unit and the Wristband for
+   *        transferring data, commands, errors, and over-the-air
+   *        (OTA) update data.
+   *
+   * @details The packet structures sent on bluetooth have only:
+   *
+   *    | Field    | Size (B) |
+   *    |:--------:|:--------:|
+   *    | Type     | 1        |
+   *    | SubType  | 1        |
+   *    | Data     | 0-16     |
+   *
+   *    and therefore fit within the 20 byte bluetooth packet limit so
+   *    do not need length bytes.  Since Bluetooth handles reliable
+   *    communications and start/stop conditions, no start, stop, or
+   *    CRC bytes are required.  For the communication between the
+   *    SmartDrive bluetooth and the SmartDrive MCU (through UART),
+   *    start, stop, length, and CRC bytes are added to the
+   *    packet. Therefore the structure of packets sent between the
+   *    SmartDrive bluetooth and the SmartDrive MCU is
+   *
+   *    | Field    | Size (B) |
+   *    |:--------:|:--------:|
+   *    | Start    | 1        |
+   *    | Type     | 1        |
+   *    | SubType  | 1        |
+   *    | Data     | 0-16     |
+   *    | Length   | 1        |
+   *    | CRC      | 1        |
+   *    | Stop     | 1        |
+   *
+   *
+   *    Note: Structures must be 4-byte aligned for the processors, so
+   *    there are some padding bytes between data, for instance in
+   *    settings, motorInfo.
+   *
+   */
 class Packet {
 public:
   // Main Type of the packet
