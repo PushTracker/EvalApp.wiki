@@ -1,0 +1,1 @@
+For reference, see [this page](https://wrappixel.com/demos/admin-templates/material-pro/dark/icon-material.html) for getting the character code for material icons used in the app.
