@@ -5,7 +5,7 @@ This page lists the known devices for which the EvalApp works and is able to suc
 - [X] Samsung Galaxy S8
 - [X] Google Pixel 2 XL
 - [ ] Lenovo Tab 7
-- [ ] Samsung Galaxy Note 7
+- [ ] Samsung Note 5
 
 ## iOS
 - [ ] iPhone X
