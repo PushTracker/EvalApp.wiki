@@ -4,5 +4,4 @@ When you have new translation files (e.g. `en.json`) that you want to distribute
 2. When uploading, make sure to mark the file `_public` to be `true` (or do it after upload completes)
 3. Mark the `translation_file` field of the new file to be `true`
 4. Delete the original file (that the new one replaces) from the kinvey file store.
-
-5. (TODO: send out push notifications to all users through the console)
+5. Bump the `_version` of the file record so that the new file is fetched when the app is launched.
