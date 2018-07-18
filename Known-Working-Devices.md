@@ -12,5 +12,3 @@ This page lists the known devices for which the EvalApp works and is able to suc
 - [ ] iPhone 8
 - [X] iPhone 7
 - [ ] iPhone SE
-
-## Data:
