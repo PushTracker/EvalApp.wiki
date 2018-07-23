@@ -2,10 +2,10 @@
 {
   testerName: '',
   number: '',
-  requirements: [ ],
+  requirements: [ ], // SRS codes
   revision: 'A',
   description: '',
-  testLevel: 'Software Item',
+  testLevel: '', // should be a) "Software Entry", b) "External Software Interface", or c) "System"
   tests: [
     {
       name: '',
