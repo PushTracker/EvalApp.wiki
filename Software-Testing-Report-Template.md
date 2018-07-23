@@ -9,8 +9,9 @@
   tests: [
     {
       name: '',
-      method: '',
-      acceptanceCriteria: '',
+      preconditions: '',  // a string describing the setup of the test
+      methods: [ ], // a list of strings describing each step of the method
+      acceptanceCriteria: [ ], // a list of strings describing the result of each method above
       results: [ '', '', '', '', '', '', '' ], // each entry should be either "PASS" or "FAIL"
     }
   ],
