@@ -36,7 +36,7 @@ git push
 gen_report_doc
 ```
 
-## Example output
+## Example Test Report
 
 <table>
 		  <tbody><tr>
