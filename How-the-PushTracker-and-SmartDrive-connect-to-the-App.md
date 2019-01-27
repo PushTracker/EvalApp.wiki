@@ -157,7 +157,7 @@ SmartDrive will then send
   * A `DeviceInfo` packet from the SmartDrive Bluetooth chip - this is
     sent once and lets the app know the version of the SmartDrive
     Bluetooth firmware
-  * A `MotorInfo` packet ten times a second which contains (among
+  * A `MotorInfo` packet five times a second which contains (among
     other things) the state of the motor and the version of the
     SmartDrive microcontroller firmware.
 
