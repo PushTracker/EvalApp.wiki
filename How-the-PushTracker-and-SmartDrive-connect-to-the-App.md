@@ -277,6 +277,7 @@ Should be performed in parallel whenever possible.
 ---
 0. SmartDrive is on but not currently connected to the PushTracker or any other phone / app.
 1. App scans for smartdrive based on UUID (and possibly based on specific MAC address) - if it finds one (or the correct one) it then subscribes to all its characteristics.
+
   a. the SmartDrive will send a `MotorInfo` packet with the `SmartDrive`'s `version` - which can be sent through the `versionCallback` in the comment above.
   b. the SmartDriveBluetooth will send a `DeviceInfo` packet with the `SmartDriveBluetooth`'s `version` - which can be sent through the `versionCallback` in the comment above
 2. App sends a packet with the format:
