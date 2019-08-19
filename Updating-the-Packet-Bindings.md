@@ -4,7 +4,7 @@ These bindings and definitions are found in `evalapp/maxmobility/libs/core/packe
 
 To create the packet bindings (following [the emscripten guide](https://kripken.github.io/emscripten-site/docs/porting/connecting_cpp_and_javascript/embind.html)):
 ```bash
-emcc --bind -o packet_bindings.js packet.cpp
+em++ -Wall --bind -o packet_bindings.js -s ENVIRONMENT=node -s WASM=0 packet.cpp
 ```
 
 You will then need to edit the generated `packet_bindings.js` so that it is loadable and executable within `{N}`.
